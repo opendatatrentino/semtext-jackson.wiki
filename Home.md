@@ -39,12 +39,9 @@ You can register SemTextModule in your own Jackson ObjectMapper:
         SemText reconstructedSemText = om.readValue(json, SemText.class);
 ```
 
-Notice we are also registered the necessary Guava and Odt Commons modules. To register everything in one command just write
+Notice we are also registered the necessary Guava and Odt Commons modules. To register everything in one command just write:
 ```
         ObjectMapper om = new ObjectMapper();
-        SemTextModule.registerAll(om);   
-
-        String json = om.writeValueAsString(SemText.of("ciao", Locale.ITALIAN));
-        SemText reconstructedSemText = om.readValue(json, SemText.class);
+        SemTextModule.registerAll(om);        
   
 ```
