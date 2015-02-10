@@ -1,11 +1,5 @@
 Welcome to the semtext-jackson wiki!
 
-Currently, in the module [semtext-nltext]() we support the following conversions:
-
-  * NLText to SemText 
-  * SemText to SemanticString  
-  * SemanticString to SemText
-
 
 ### Usage
 
