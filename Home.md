@@ -75,21 +75,22 @@ Once serialized as JSON, it will look like this:
 In order for metadata objects to be properly deserialized, we need to associate namespaces to object types by registering them in the SemTextModule. So, in order to serialize/deserialize the example above, we would do something like the following:
 
 ```
-        ObjectMapper om = new ObjectMapper();
+ObjectMapper om = new ObjectMapper();
 
-        // register all required modules into the Jackson Object Mapper
-        SemTextModule.registerModulesInto(om);
+// register all required modules into the Jackson Object Mapper
+SemTextModule.registerModulesInto(om);
 
-        // declare that metadata under namespace 'testns' in SemText objects should be deserialized into a Date object
-        SemTextModule.registerMetadata(SemText.class, "testns", Date.class);       
+// declare that metadata under namespace 'testns' in SemText objects
+// should be deserialized into a Date object
+SemTextModule.registerMetadata(SemText.class, "testns", Date.class);       
                         
-        String json = om.writeValueAsString(SemText.of("ciao").withMetadata("testns", new Date(123)));
+String json = om.writeValueAsString(SemText.of("ciao").withMetadata("testns", new Date(123)));
         
-        SemText reconstructedSemText = om.readValue(json, SemText.class);                                
+SemText reconstructedSemText = om.readValue(json, SemText.class);                                
         
-        Date reconstructedMetadata = (Date) reconstructedSemText.getMetadata("testns");
+Date reconstructedMetadata = (Date) reconstructedSemText.getMetadata("testns");
         
-        assert  new Date(123).equals(reconstructedMetadata);
+assert  new Date(123).equals(reconstructedMetadata);
 ```
 
 NOTE: namespace register is a static variable, so it's shared among all the object mappers. If you're writing a library with SemText serializer make sure to use a reasonably unique (thus long) namespace. Applications instead may use shorter namespaces.
